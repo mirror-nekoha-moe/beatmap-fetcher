@@ -86,6 +86,12 @@ export class TaskQueueRepository {
         return res.rows[0] ?? null;
     }
 
+    static async resetRunning(): Promise<void> {
+        await pool.query(
+            `UPDATE public.task_queue SET status = 'pending', started_at = NULL WHERE status = 'running'`
+        );
+    }
+
     static async markDone(id: number): Promise<void> {
         await pool.query(
             `UPDATE public.task_queue SET status = 'done', finished_at = NOW() WHERE id = $1`,

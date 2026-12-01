@@ -25,6 +25,7 @@ export class TaskQueueWorker {
 
     static async run(pollIntervalSeconds: number = 10): Promise<void> {
         await TaskQueueRepository.ensureTable();
+        await TaskQueueRepository.resetRunning();
         console.log(chalk.cyan(`[TaskQueue] Worker started, polling every ${pollIntervalSeconds}s`));
 
         await BaseTask.runTask(

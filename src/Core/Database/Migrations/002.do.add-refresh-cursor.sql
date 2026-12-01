@@ -1,0 +1,1 @@
+ALTER TABLE public.global_stats ADD COLUMN IF NOT EXISTS refresh_cursor bigint NULL DEFAULT 0;

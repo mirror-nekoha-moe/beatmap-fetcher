@@ -4,13 +4,13 @@ import { BUILD_NUMBER, BUILD_DATE } from './BuildInfo';
 async function main(): Promise<void> {
     await Environment.initialize();
 
-    const { SchemaUpdater } = await import('@Core/Database/SchemaUpdater');
+    const { Migrator } = await import('@Core/Database/Migrator');
     const { Logger } = await import('@Core/Logging/Logger');
     const { TaskRunner } = await import('@Task/TaskRunner');
 
     Logger.hookConsole();
     console.log(`[ beatmap-fetcher - BUILD.${BUILD_NUMBER} | ${BUILD_DATE} ]`);
-    await SchemaUpdater.initialize();
+    await Migrator.run();
     TaskRunner.run();
     console.log("main() execution done.");
 }

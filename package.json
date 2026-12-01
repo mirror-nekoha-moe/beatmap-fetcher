@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "main": "dist/Index.js",
   "scripts": {
-    "build": "node prebuild.js && tsc",
+    "build": "node prebuild.js && tsc && cp -r src/Core/Database/Migrations dist/Core/Database/",
     "start": "NODE_ENV=production node -r tsconfig-paths/register dist/Index.js",
     "dev": "NODE_ENV=development ts-node -r tsconfig-paths/register src/Index.ts",
     "clean": "rimraf dist",
@@ -18,6 +18,7 @@
     "node-libcurl": "^4.1.0",
     "osu-api-v2-js": "^2.1.5",
     "pg": "^8.16.3",
+    "postgrator": "^8.0.1",
     "tsconfig-paths": "^4.2.0"
   },
   "devDependencies": {

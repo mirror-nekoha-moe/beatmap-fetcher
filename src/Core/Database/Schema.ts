@@ -224,7 +224,8 @@ export class Schema {
 
                 last_event_id bigint NULL DEFAULT 0,
                 last_global_event_id bigint NULL DEFAULT 0,
-                backfill_target bigint NULL DEFAULT 0
+                backfill_target bigint NULL DEFAULT 0,
+                refresh_cursor bigint NULL DEFAULT 0
             );
             ALTER TABLE public.${Environment.env.TABLE_STATS} OWNER TO ${Environment.env.PG_USERNAME};
         `,

@@ -290,4 +290,18 @@ export class StatsRepository {
             [beatmapsetId]
         );
     }
+
+    static async getRefreshCursor(): Promise<number> {
+        const res = await pool.query(
+            `SELECT refresh_cursor FROM public.${Environment.env.TABLE_STATS} LIMIT 1`
+        );
+        return Number(res.rows[0]?.refresh_cursor ?? 0);
+    }
+
+    static async updateRefreshCursor(beatmapsetId: number): Promise<void> {
+        await pool.query(
+            `UPDATE public.${Environment.env.TABLE_STATS} SET refresh_cursor = $1`,
+            [beatmapsetId]
+        );
+    }
 }

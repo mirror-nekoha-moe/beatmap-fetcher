@@ -246,9 +246,10 @@ export class BeatmapsetRepository {
         return res.rows[0] ?? null;
     }
 
-    static async getAllBeatmapset(): Promise<number[]> {
+    static async getAllBeatmapset(afterId: number): Promise<number[]> {
         const res = await pool.query(
-            `SELECT id FROM public.${Environment.env.TABLE_BEATMAPSET} ORDER BY id ASC`
+            `SELECT id FROM public.${Environment.env.TABLE_BEATMAPSET} WHERE id > $1 ORDER BY id ASC`,
+            [afterId]
         );
         
         return res.rows.map(r => Number(r.id));

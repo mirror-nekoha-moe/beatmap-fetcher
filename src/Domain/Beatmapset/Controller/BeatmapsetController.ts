@@ -6,6 +6,7 @@ import { Environment } from '@Bootstrap/Environment';
 import { OsuApiService } from "@Service/OsuApiService";
 import { DownloadService } from "@Service/DownloadService";
 import { BeatmapsetRepository } from "@Domain/Beatmapset/Repository/BeatmapsetRepository";
+import { StatsRepository } from "@Domain/Stats/Repository/StatsRepository";
 import { BeatmapController } from '@Domain/Beatmap/Controller/BeatmapController';
 
 const basePath = path.resolve(__dirname, Environment.env.STORAGE_DIR!);
@@ -304,9 +305,10 @@ export class BeatmapsetController {
         let osuApiInstance = await OsuApiService.v2.getApiInstance();
 
         try {
-            const ids = await BeatmapsetRepository.getAllBeatmapset();
+            const cursor = await StatsRepository.getRefreshCursor();
+            const ids = await BeatmapsetRepository.getAllBeatmapset(cursor);
 
-            console.log(chalk.cyan(`Refreshing ${ids.length} beatmapsets from osu! API...`));
+            console.log(chalk.cyan(`Refreshing ${ids.length} beatmapsets from osu! API (after ID ${cursor})...`));
 
             // Process in batches of 50 (osu! API's maximum batch size)
             for (let i = 0; i < ids.length; i += 50) {
@@ -355,8 +357,10 @@ export class BeatmapsetController {
                 }
                 
                 console.log(chalk.gray(`Processed batch ${Math.floor(i / 50) + 1}/${Math.ceil(ids.length / 50)} (IDs ${batchIds[0]}-${batchIds[batchIds.length - 1]})`));
+                await StatsRepository.updateRefreshCursor(batchIds[batchIds.length - 1]);
             }
 
+            await StatsRepository.updateRefreshCursor(0);
             console.log(chalk.green("Finished refreshing all beatmapsets"));
         } catch (err) {
             console.error(chalk.red("Error in refreshAllBeatmapsetsFromOsu:"), err instanceof Error ? err.message : err);

@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_beatmap_metadata_checksum ON public.beatmap_metadata (checksum);

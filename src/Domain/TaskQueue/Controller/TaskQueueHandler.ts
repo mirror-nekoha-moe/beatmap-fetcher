@@ -4,6 +4,7 @@ import path from 'path';
 import { TaskQueueItem } from '@Domain/TaskQueue/Model/TaskQueueModel';
 import { BeatmapsetController } from '@Domain/Beatmapset/Controller/BeatmapsetController';
 import { BeatmapsetRepository } from '@Domain/Beatmapset/Repository/BeatmapsetRepository';
+import { GraveyardOsuArchiver } from '@Task/Controller/GraveyardOsuArchiver';
 import { Environment } from '@Bootstrap/Environment';
 
 /**
@@ -127,6 +128,11 @@ export class TaskQueueHandler {
                 }
 
                 console.log(chalk.green(`[TaskQueue] sync_file_sizes done: ${updated} updated, ${skipped} skipped`));
+                break;
+            }
+
+            case 'graveyard_osu_archive': {
+                await GraveyardOsuArchiver.buildArchive();
                 break;
             }
 

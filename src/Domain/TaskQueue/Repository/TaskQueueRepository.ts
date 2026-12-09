@@ -53,6 +53,11 @@ export class TaskQueueRepository {
                 description: 'Scan all .osz files on disk and update file_size in the database',
                 params_schema: {},
             },
+            {
+                task: 'graveyard_osu_archive',
+                description: 'Add the .osu files of graveyard std beatmaps to graveyard-osu-std.zip.',
+                params_schema: {},
+            },
         ];
 
         for (const def of definitions) {

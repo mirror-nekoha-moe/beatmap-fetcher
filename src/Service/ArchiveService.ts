@@ -62,7 +62,7 @@ export class ArchiveService {
     }
 
     // a folder can have more than one .osz, take the biggest
-    private static async findOsz(beatmapsetId: number): Promise<string | null> {
+    static async findOsz(beatmapsetId: number): Promise<string | null> {
         const folder = path.join(Environment.env.STORAGE_DIR, String(beatmapsetId));
         const files = await fsp.readdir(folder).catch(() => [] as string[]);
 

@@ -122,4 +122,14 @@ export class BeatmapRepository {
         );
         return res.rowCount === 1;
     }
+
+    static async getGraveyardStd(): Promise<Pick<Beatmap, 'id' | 'beatmapset_id' | 'checksum'>[]> {
+        const res = await pool.query(`
+            SELECT b.id, b.beatmapset_id, b.checksum
+            FROM public.${Environment.env.TABLE_BEATMAP} b
+            JOIN public.${Environment.env.TABLE_BEATMAPSET} s ON s.id = b.beatmapset_id
+            WHERE s.status = 'graveyard' AND b.mode = 'osu'
+        `);
+        return res.rows;
+    }
 }

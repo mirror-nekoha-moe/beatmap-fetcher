@@ -19,13 +19,15 @@
     "osu-api-v2-js": "^2.1.5",
     "pg": "^8.16.3",
     "postgrator": "^8.0.1",
-    "tsconfig-paths": "^4.2.0"
+    "tsconfig-paths": "^4.2.0",
+    "unzipper": "^0.12.5"
   },
   "devDependencies": {
     "@types/archiver": "^8.0.0",
     "@types/node": "^24.10.4",
     "@types/node-fetch": "^2.6.13",
     "@types/pg": "^8.15.6",
+    "@types/unzipper": "^0.10.11",
     "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"

@@ -1,0 +1,1 @@
+ALTER TABLE public.global_stats ADD COLUMN IF NOT EXISTS score_cursor text NULL DEFAULT NULL;

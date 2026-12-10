@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 
+import { StatsRepository } from '@Domain/Stats/Repository/StatsRepository';
 import { OsuApiService } from '@Service/OsuApiService';
 import { EventPublishService } from '@Service/EventPublishService';
 import { BaseTask } from '@Task/BaseTask';
@@ -8,14 +9,13 @@ const PAGE_SIZE = 1000;
 
 export class ScoreFetcher {
 
-    private static cursor: string | null = null;
-
     private static async processScores(maxPages: number): Promise<void> {
         const api = await OsuApiService.v2.getApiInstance();
+        let cursor = await StatsRepository.getScoreCursor();
 
-        if (this.cursor === null) {
+        if (cursor === null) {
             const result = await api.getScores();
-            this.cursor = result.cursor_string;
+            await StatsRepository.updateScoreCursor(result.cursor_string);
             console.log(chalk.cyan('ScoreFetcher: initialized score cursor'));
             return;
         }
@@ -25,13 +25,14 @@ export class ScoreFetcher {
         let caughtUp = false;
 
         while (page < maxPages) {
-            const result = await api.getScores({ cursor_string: this.cursor });
+            const result = await api.getScores({ cursor_string: cursor });
             page++;
-            this.cursor = result.cursor_string;
+            cursor = result.cursor_string;
 
             if (result.scores.length > 0) {
                 await EventPublishService.publishScores(result.scores);
             }
+            await StatsRepository.updateScoreCursor(cursor);
             scoreCount += result.scores.length;
 
             if (result.scores.length < PAGE_SIZE) {

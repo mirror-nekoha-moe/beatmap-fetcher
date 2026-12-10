@@ -284,6 +284,20 @@ export class StatsRepository {
         );
     }
 
+    static async getScoreCursor(): Promise<string | null> {
+        const res = await pool.query(
+            `SELECT score_cursor FROM public.${Environment.env.TABLE_STATS} LIMIT 1`
+        );
+        return res.rows[0]?.score_cursor ?? null;
+    }
+
+    static async updateScoreCursor(cursor: string): Promise<void> {
+        await pool.query(
+            `UPDATE public.${Environment.env.TABLE_STATS} SET score_cursor = $1`,
+            [cursor]
+        );
+    }
+
     static async getBackfillTarget(): Promise<number> {
         const res = await pool.query(
             `SELECT backfill_target FROM public.${Environment.env.TABLE_STATS} LIMIT 1`

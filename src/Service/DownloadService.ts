@@ -68,6 +68,9 @@ export class DownloadService {
 
         for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
+                if (attempt > 1) {
+                    url = await DownloadService.getDownloadUrl(beatmapsetId);
+                }
                 return await DownloadService.attemptDownload(url, beatmapsetId, attempt);
             } catch (err) {
                 lastError = err;

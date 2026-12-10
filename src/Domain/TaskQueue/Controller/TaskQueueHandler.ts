@@ -50,7 +50,8 @@ export class TaskQueueHandler {
                 const force = params.force === true || params.force === 'true';
                 console.log(chalk.cyan(`[TaskQueue] fetch_beatmapset: ${ids.length} map(s): ${ids.join(', ')}${force ? chalk.yellow(' (FORCE REDOWNLOAD)') : ''}`));
                 for (const id of ids) {
-                    await BeatmapsetController.fetchBeatmapsetFromOsu(id, true, force);
+                    // forced redownload has to skip the GraveyardDownloader queue for unranked maps too
+                    await BeatmapsetController.fetchBeatmapsetFromOsu(id, true, force, false, force);
                     if (ids.length > 1) await new Promise(r => setTimeout(r, 200));
                 }
                 break;

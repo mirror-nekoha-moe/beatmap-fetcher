@@ -20,16 +20,24 @@ function osuFileName(beatmap: GraveyardBeatmap): string {
     return `${beatmap.beatmapset_id}/${beatmap.id}.osu`;
 }
 
-// old .osu files have no BeatmapID line
-function findBeatmap(beatmaps: GraveyardBeatmap[], buffer: Buffer): GraveyardBeatmap | undefined {
+function findByChecksum(beatmaps: GraveyardBeatmap[], buffer: Buffer): GraveyardBeatmap | undefined {
     const checksum = crypto.createHash('md5').update(buffer).digest('hex');
-    const beatmapIdMatch = buffer.toString('utf-8').match(/^BeatmapID:\s*(\d+)/m);
-
     for (const beatmap of beatmaps) {
         if (beatmap.checksum === checksum) {
             return beatmap;
         }
-        if (beatmapIdMatch && String(beatmap.id) === beatmapIdMatch[1]) {
+    }
+    return undefined;
+}
+
+// old .osu files have no beatmap id written inside
+function findByBeatmapId(beatmaps: GraveyardBeatmap[], buffer: Buffer): GraveyardBeatmap | undefined {
+    const beatmapIdMatch = buffer.toString('utf-8').match(/^BeatmapID:\s*(\d+)/m);
+    if (!beatmapIdMatch) {
+        return undefined;
+    }
+    for (const beatmap of beatmaps) {
+        if (String(beatmap.id) === beatmapIdMatch[1]) {
             return beatmap;
         }
     }
@@ -100,24 +108,36 @@ export class GraveyardOsuArchiver {
         }
 
         const osz = await unzipper.Open.file(oszPath);
-        let added = 0;
+        const buffers: Buffer[] = [];
         for (const file of osz.files) {
             if (!file.path.toLowerCase().endsWith('.osu')) {
                 continue;
             }
+            buffers.push(await file.buffer());
+        }
 
-            const buffer = await file.buffer();
-            const beatmap = findBeatmap(beatmaps, buffer);
-            if (!beatmap) {
-                continue;
+        const found = new Map<GraveyardBeatmap, Buffer>();
+        for (const buffer of buffers) {
+            const beatmap = findByChecksum(beatmaps, buffer);
+            if (beatmap) {
+                found.set(beatmap, buffer);
             }
+        }
 
+        // some .osz have multiple copies of maps, only use those when no hash matched
+        for (const buffer of buffers) {
+            const beatmap = findByBeatmapId(beatmaps, buffer);
+            if (beatmap && !found.has(beatmap)) {
+                found.set(beatmap, buffer);
+            }
+        }
+
+        for (const [beatmap, buffer] of found) {
             const filePath = path.join(OSU_FOLDER, osuFileName(beatmap));
             await fsp.mkdir(path.dirname(filePath), { recursive: true });
             await fsp.writeFile(filePath, buffer);
-            added++;
         }
-        return added;
+        return found.size;
     }
 
     private static async zipFolder(): Promise<void> {

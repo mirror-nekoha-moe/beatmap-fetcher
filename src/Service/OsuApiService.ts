@@ -5,19 +5,6 @@ import { ApiCallLogService } from '@Service/ApiCallLogService';
 
 export class OsuApiService {
 
-    static v1 = class {
-        public static async getBeatmaps(sinceDate: string): Promise<any>{
-            ApiCallLogService.logV1();
-            const url = `https://osu.ppy.sh/api/get_beatmaps?k=${Environment.env.OSU_API_V1_KEY}&since=${encodeURIComponent(sinceDate)}&limit=500`;
-            const response = await fetch(url);
-
-            if (!response.ok) {
-                throw new Error(chalk.red(`v1 API returned ${response.status}: ${response.statusText}`));
-            }
-            return response.json();
-        }
-    }
-
     static v2 = class {
 
         /**

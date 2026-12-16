@@ -39,11 +39,6 @@ export class TaskQueueRepository {
                 params_schema: { id: 'number (required) - beatmapset ID', force: 'bool (optional) - re-download even if the file is up to date' },
             },
             {
-                task: 'scan_recent',
-                description: 'Scan recently ranked beatmapsets for the last N days',
-                params_schema: { days: 'number (optional, default 7)' },
-            },
-            {
                 task: 'refresh_all',
                 description: 'Run the full filtered beatmapset refresh pass',
                 params_schema: {},

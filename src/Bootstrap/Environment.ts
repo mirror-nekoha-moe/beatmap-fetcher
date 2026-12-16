@@ -16,9 +16,6 @@ export class Environment {
 
         console.log("Checking Environment variables...");
         const requiredEnvVars = [
-            // osu! api v1
-            'OSU_API_V1_KEY',
-
             // osu! api v2
             'OSU_API_CLIENT_ID',
             'OSU_API_CLIENT_SECRET',
@@ -36,7 +33,6 @@ export class Environment {
             'TABLE_BEATMAPSET',
             'TABLE_BEATMAP',
             'TABLE_STATS',
-            'TABLE_API_CALLS_V1',
             'TABLE_API_CALLS_V2',
             'TABLE_ARCHIVE',
 
@@ -78,7 +74,6 @@ export class Environment {
     }
 
     static schema = {
-        OSU_API_V1_KEY: String,
         OSU_API_CLIENT_ID: String,
         OSU_API_CLIENT_SECRET: String,
 
@@ -93,7 +88,6 @@ export class Environment {
         TABLE_BEATMAPSET: String,
         TABLE_BEATMAP: String,
         TABLE_STATS: String,
-        TABLE_API_CALLS_V1: String,
         TABLE_API_CALLS_V2: String,
         TABLE_ARCHIVE: String,
 

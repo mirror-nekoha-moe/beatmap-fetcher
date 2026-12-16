@@ -10,7 +10,6 @@ import { MissingScanner } from '@Task/Controller/MissingScanner';
 import { OsuAuthenticator } from '@Task/Controller/OsuAuthenticator';
 import { QualifiedUpdater } from '@Task/Controller/QualifiedUpdater';
 import { RankNotifier } from '@Task/Controller/RankNotifier';
-import { RecentScanner } from '@Task/Controller/RecentScanner';
 import { ScoreFetcher } from '@Task/Controller/ScoreFetcher';
 import { StatsUpdater } from '@Task/Controller/StatsUpdater';
 import { TaskQueueWorker } from '@Task/Controller/TaskQueueWorker';
@@ -46,9 +45,6 @@ export class TaskRunner {
 
             // Reads the global osu! score feed for /api/scores, same interval as EventFetcher
             ScoreFetcher.run(0.15, 1, 3);
-
-            // Replaced by RankNotifier Task
-            // RecentScanner.run(1440, 10);
 
             // Notify Discord on rank/love events and downloads those maps
             RankNotifier.run(0.15, 2);

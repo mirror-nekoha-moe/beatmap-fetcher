@@ -58,16 +58,6 @@ export class TaskQueueHandler {
             }
 
             /**
-             * Run the recent ranked scanner for N days.
-             */
-            case 'scan_recent': {
-                const days = Number(params.days) || 7;
-                console.log(chalk.cyan(`[TaskQueue] scan_recent: last ${days} days`));
-                await BeatmapsetController.scanRecentlyRankedBeatmapsets(days);
-                break;
-            }
-
-            /**
              * Run the full filtered refresh pass.
              * Params: none
              */

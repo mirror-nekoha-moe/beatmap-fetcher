@@ -62,21 +62,19 @@ export class DownloadService {
         });
     }
 
-    static async downloadBeatmapset(url: string, beatmapsetId: number): Promise<{ filePath: string; fileSize: number }> {
+    static async downloadBeatmapset(beatmapsetId: number): Promise<{ filePath: string; fileSize: number }> {
         const MAX_ATTEMPTS = 3;
         let lastError: unknown;
 
         for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             try {
-                if (attempt > 1) {
-                    url = await DownloadService.getDownloadUrl(beatmapsetId);
-                }
+                const url = await DownloadService.getDownloadUrl(beatmapsetId);
                 return await DownloadService.attemptDownload(url, beatmapsetId, attempt);
             } catch (err) {
                 lastError = err;
                 if (attempt < MAX_ATTEMPTS) {
                     console.warn(chalk.yellow(`[Download] Attempt ${attempt}/${MAX_ATTEMPTS} failed for ${beatmapsetId}: ${err instanceof Error ? err.message : err}. Retrying...`));
-                    await new Promise(r => setTimeout(r, 2000 * attempt));
+                    await new Promise(r => setTimeout(r, 10000 * attempt));
                 }
             }
         }

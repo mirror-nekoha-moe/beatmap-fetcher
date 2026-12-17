@@ -71,11 +71,8 @@ export class GraveyardDownloader {
                     let success = false;
 
                     for (let attempt = 1; attempt <= 3; attempt++) {
-                        let downloadUrl: string | null = null;
                         try {
-                            downloadUrl = await DownloadService.getDownloadUrl(beatmapsetId);
-                            console.log('GraveyardDownloader: ' + downloadUrl);
-                            const { filePath, fileSize } = await DownloadService.downloadBeatmapset(downloadUrl, beatmapsetId);
+                            const { filePath, fileSize } = await DownloadService.downloadBeatmapset(beatmapsetId);
                             await BeatmapsetRepository.updateDownloadState(BigInt(beatmapsetId), true, BigInt(fileSize));
                             await BeatmapsetRepository.markDownloadedVersion(beatmapsetId);
                             downloaded++;
@@ -100,7 +97,7 @@ export class GraveyardDownloader {
                                 break;
                             }
                             if (attempt < 3) {
-                                console.warn(chalk.yellow(`GraveyardDownloader: Attempt ${attempt}/3 failed for beatmapset ${beatmapsetId}, retrying with fresh URL...\n  URL: ${downloadUrl ?? 'N/A'}\n  Error: ${dlMsg}`));
+                                console.warn(chalk.yellow(`GraveyardDownloader: Attempt ${attempt}/3 failed for beatmapset ${beatmapsetId}, retrying...\n  Error: ${dlMsg}`));
                                 await new Promise(resolve => setTimeout(resolve, 5000));
                             }
                         }

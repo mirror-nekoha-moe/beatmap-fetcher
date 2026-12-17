@@ -119,9 +119,9 @@ export class BeatmapsetController {
         }
     }
 
-    /**
-    * Beatmapset processer
-    */
+    // ########################
+    // # Beatmapset processer #
+    // ########################
     static async processBeatmapset(rawBeatmapset: any, allowDownload: boolean, forceRedownload: boolean = false, downloadUnranked: boolean = false, alwaysDownload: boolean = false): Promise<any> {
         // Check if we need to re-download and get current state
         const dbRow = await BeatmapsetRepository.getBeatmapsetById(rawBeatmapset.id);
@@ -237,15 +237,12 @@ export class BeatmapsetController {
                 if (allowDownload === true) {
                     const isUnranked = rawBeatmapset.status == "graveyard" || rawBeatmapset.status == "wip" || rawBeatmapset.status == "pending";
                     if (isUnranked && !downloadUnranked) {
-                        // Graveyard/wip/pending maps are downloaded by GraveyardDownloader task
-                        // (400/day) - skip immediate download here
                         setDownloadDatabase = false;
                     } else if (rawBeatmapset.status == "qualified") {
                         // Qualified maps will become ranked (or not) - skip downloading
                         setDownloadDatabase = false;
                     } else {
-                        const downloadUrl = await DownloadService.getDownloadUrl(rawBeatmapset.id);
-                        const { filePath, fileSize } = await DownloadService.downloadBeatmapset(downloadUrl, rawBeatmapset.id);
+                        const { filePath, fileSize } = await DownloadService.downloadBeatmapset(rawBeatmapset.id);
                         // Update beatmapset with file size
                         beatmapset.file_size = fileSize;
                         setDownloadDatabase = true;
@@ -264,6 +261,7 @@ export class BeatmapsetController {
                     chalk.yellow(`Download failed for beatmapset ${rawBeatmapset.id}:`),
                     dlErr instanceof Error ? dlErr.message : dlErr
                 );
+                beatmapset.download_failed = true;
 
                 // Re-check if the file exists
                 const fileStillExists = await fsp.readdir(folderPath)

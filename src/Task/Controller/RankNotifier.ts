@@ -146,7 +146,10 @@ export class RankNotifier {
                         if (beatmapsetId) {
                             try {
                                 console.log(chalk.cyan(`RankNotifier: downloading beatmapset ${beatmapsetId} (${event.type})...`));
-                                await BeatmapsetController.fetchBeatmapsetFromOsu(beatmapsetId, true, false, false, false, true);
+                                const beatmapset = await BeatmapsetController.fetchBeatmapsetFromOsu(beatmapsetId, true, false, false, false, true);
+                                if (!beatmapset || beatmapset.download_failed) {
+                                    throw new Error('download failed, skipping embed');
+                                }
                                 await WebhookService.sendDownloadEmbed(event);
                                 console.log(chalk.green(`RankNotifier: downloaded and notified beatmapset ${beatmapsetId}`));
                             } catch (dlErr) {

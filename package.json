@@ -1,6 +1,6 @@
 {
-  "name": "beatmap-fetcher",
-  "version": "0.0.1",
+  "name": "mirror-core",
+  "version": "1.0.0",
   "main": "dist/Index.js",
   "scripts": {
     "build": "node prebuild.js && tsc && cp -r src/Core/Database/Migrations dist/Core/Database/",
@@ -35,12 +35,12 @@
   "description": "",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mirror-nekoha-moe/beatmap-fetcher.git"
+    "url": "git+https://github.com/mirror-nekoha-moe/mirror-core.git"
   },
   "author": "nyaruku",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/mirror-nekoha-moe/beatmap-fetcher/issues"
+    "url": "https://github.com/mirror-nekoha-moe/mirror-core/issues"
   },
-  "homepage": "https://github.com/mirror-nekoha-moe/beatmap-fetcher#readme"
+  "homepage": "https://github.com/mirror-nekoha-moe/mirror-core#readme"
 }

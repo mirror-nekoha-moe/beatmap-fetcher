@@ -1,5 +1,5 @@
 import { Environment } from '@Bootstrap/Environment';
-import { BUILD_NUMBER, BUILD_DATE } from './BuildInfo';
+import { BUILD_VERSION, BUILD_DATE } from './BuildInfo';
 
 async function main(): Promise<void> {
     await Environment.initialize();
@@ -9,7 +9,7 @@ async function main(): Promise<void> {
     const { TaskRunner } = await import('@Task/TaskRunner');
 
     Logger.hookConsole();
-    console.log(`[ beatmap-fetcher - BUILD.${BUILD_NUMBER} | ${BUILD_DATE} ]`);
+    console.log(`[ mirror-core v${BUILD_VERSION} | ${BUILD_DATE} ]`);
     await Migrator.run();
     TaskRunner.run();
     console.log("main() execution done.");

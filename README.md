@@ -1,1 +1,1 @@
-# beatmap-fetcher
+# mirror-core

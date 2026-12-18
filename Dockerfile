@@ -6,6 +6,7 @@ RUN apk add --no-cache \
     make \
     g++ \
     curl-dev \
+    git \
     libcurl
 
 # Set working directory
@@ -23,6 +24,7 @@ COPY src ./src
 
 # Copy build helper (generates BuildInfo.ts)
 COPY prebuild.js ./
+COPY .git ./.git
 
 # Remove the cookies symlink if it exists (will be mounted as volume)
 RUN rm -rf /app/src/cookies && mkdir -p /app/src/cookies
